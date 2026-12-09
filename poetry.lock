@@ -993,7 +993,6 @@ description = "Lightweight in-process concurrent programming"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
-markers = "platform_machine == \"aarch64\" or platform_machine == \"ppc64le\" or platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"win32\" or platform_machine == \"WIN32\""
 files = [
     {file = "greenlet-3.5.6-cp310-cp310-macosx_11_0_universal2.whl", hash = "sha256:95e7c44d072db623a1aab04ce488cf9533294a77ed9d072cd503a3596f4106ac"},
     {file = "greenlet-3.5.6-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b7d501d5eb5d4f67207df364752ad697465b834268744be7581c18d81d35d41d"},
@@ -2658,14 +2657,14 @@ files = [
 
 [[package]]
 name = "tahrir-api"
-version = "1.5.6"
+version = "1.5.7"
 description = "An API for interacting with the Tahrir database"
 optional = false
 python-versions = "<4.0.0,>=3.10.0"
 groups = ["main"]
 files = [
-    {file = "tahrir_api-1.5.6-py3-none-any.whl", hash = "sha256:fb98e4c92cbd7049b34390407f4bfa4ab24fc1154d95ef0fb768bdd1f58176a8"},
-    {file = "tahrir_api-1.5.6.tar.gz", hash = "sha256:be8ad34a15f598ab69634de804912c1800ba40f026a0e3704392aa76a0985c84"},
+    {file = "tahrir_api-1.5.7-py3-none-any.whl", hash = "sha256:3bbf6a6def6cad6592f01251c30926278eaebd40fcab49ccfbf1c08c9d505866"},
+    {file = "tahrir_api-1.5.7.tar.gz", hash = "sha256:e853a365300c1ff66425628a20e8784a30fadc912d058000e7916bd89796924e"},
 ]
 
 [package.dependencies]
@@ -3065,4 +3064,4 @@ docs = ["myst-parser", "sphinx"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10.0"
-content-hash = "433551d6dc137162f132a9ec7c238316f4d28d3a518edb2b9eace3ddd5aced84"
+content-hash = "2b78d4d04b3f0c05ccb9bc826992d91abacc53fe2337061500f3051879b0f1e3"

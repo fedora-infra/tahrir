@@ -130,6 +130,14 @@ a.dropdown-toggle {
   color: #ffffff !important;
 }
 
+/* Dropdown menus in a themed area follow the selected theme */
+.vibe-dropdown .dropdown-menu {
+  --bs-dropdown-link-hover-bg: color-mix(in srgb, var(--vibe) 18%, transparent);
+  --bs-dropdown-link-active-bg: var(--vibe);
+  --bs-dropdown-link-active-color: #ffffff;
+  --bs-dropdown-border-color: var(--vibe);
+}
+
 /* Override the search styling to play well with vibe theming */
 .form-control:focus {
   border-color: var(--bs-border-color) !important;

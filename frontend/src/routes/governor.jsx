@@ -68,7 +68,7 @@ export default function Governor() {
 
   return (
     <>
-      <div className="row g-2 mb-2">
+      <div className="row g-2 mb-2 vibe-dropdown" style={{ "--vibe": vibe }}>
         <SideArea>
           <Card className="vibe-border" style={{ "--vibe": vibe }}>
             <Card.Body className="p-2">
