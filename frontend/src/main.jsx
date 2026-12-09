@@ -48,7 +48,6 @@ createRoot(document.getElementById("root")).render(
             <Route element="" path="/profiles" />
             <Route element="" path="/userdata" />
             <Route element="" path="/operator" />
-            <Route element="" path="/database" />
             <Route element="" path="/settings" />
             <Route element={<AccoList />} path="assembly" />
             <Route element={<LiveList />} path="livelist" />

@@ -150,19 +150,6 @@ export default function Governor() {
               Users
             </Button>
           )}
-          {inAdmins && <hr className="m-0" />}
-          {inAdmins && (
-            <Button
-              href="/database"
-              variant="outline-secondary"
-              className="d-grid d-inline-flex align-items-center ps-1 vibe-border"
-              size="sm"
-              style={{ "--vibe": vibe }}
-            >
-              <Icon path={mdiDatabase} size={0.875} className="me-1" />
-              Database
-            </Button>
-          )}
         </SideArea>
         <div className="col-12 col-lg-9 d-flex flex-column gap-2">
           <div ref={averRefs} style={{ scrollMarginTop: "calc(var(--navbar-height) + 0.5rem)" }}>
