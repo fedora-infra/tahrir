@@ -1,21 +1,45 @@
-from flask import g
-from flask_admin import Admin
+from flask import abort, g, redirect, request, url_for
+from flask_admin import Admin, AdminIndexView
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.theme import Bootstrap4Theme
 from tahrir_api import model
 
 from .database import db
 
-admin = Admin(
-    name="Database", url="/database", endpoint="database", theme=Bootstrap4Theme(fluid=True)
-)
 
+class TahrirAdminAccess:
+    """
+    Gatekeep the database administration interface for application admins.
 
-class TahrirModelView(ModelView):
-    page_size = 50  # the number of entries to display on the list view
+    This interface is visited directly in the browser, unlike the API that the
+    frontend reaches with bearer tokens, so visitors without a server-side
+    login session are handed over to the OIDC provider first.
+    """
 
     def is_accessible(self):
         return g.oidc_user.is_admin
+
+    def inaccessible_callback(self, name, **kwargs):
+        if not g.oidc_user.logged_in:
+            return redirect(url_for("oidc_auth.login", next=request.url))
+        return abort(403, "Unauthorized: admins only.")
+
+
+class TahrirAdminIndexView(TahrirAdminAccess, AdminIndexView):
+    pass
+
+
+class TahrirModelView(TahrirAdminAccess, ModelView):
+    page_size = 50
+
+
+admin = Admin(
+    name="Database",
+    url="/database",
+    endpoint="database",
+    theme=Bootstrap4Theme(fluid=True),
+    index_view=TahrirAdminIndexView(url="/database", endpoint="database"),
+)
 
 
 class BadgeToPersonView(TahrirModelView):

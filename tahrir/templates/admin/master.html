@@ -1,0 +1,164 @@
+{% extends admin_base_template %}
+
+{% block title %}{{ admin_view.name }} · Fedora Badges Database{% endblock %}
+
+{% block head %}
+  <link rel="icon" href="/fedora.ico">
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-weight: 400;
+      src: url("/font/sans_rlar.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Inter";
+      font-weight: 700;
+      src: url("/font/sans_bold.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Alte 1451 Condensed";
+      font-weight: 400;
+      src: url("/font/cond_rlar.otf") format("opentype");
+    }
+
+    :root {
+      --vibe: #008080;
+      --vibe-depth: color-mix(in srgb, var(--vibe) 85%, black);
+      --vibe-surface: color-mix(in srgb, var(--vibe) 4%, transparent);
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f6f7f9;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .navbar-brand {
+      font-family: "Alte 1451 Condensed", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    h4 {
+      font-size: 1.5rem;
+      margin-bottom: 0 !important;
+    }
+
+    .navbar {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    /* Navbar: brand it with the site vibe color */
+    .navbar.navbar-dark.bg-dark {
+      background-color: var(--vibe) !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar .navbar-brand {
+      color: #ffffff;
+      font-size: 1.35rem;
+    }
+
+    /* The vibe color drives the interactive elements */
+    a {
+      color: var(--vibe);
+    }
+
+    a:hover {
+      color: var(--vibe-depth);
+    }
+
+    .btn-primary,
+    .page-item.active .page-link {
+      background-color: var(--vibe);
+      border-color: var(--vibe);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .page-item.active .page-link:hover {
+      background-color: var(--vibe-depth);
+      border-color: var(--vibe-depth);
+      color: #ffffff;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: var(--vibe);
+    }
+
+    .nav-tabs .nav-link:not(.disabled):hover {
+      color: var(--vibe-depth);
+    }
+
+    .form-control:focus {
+      border-color: var(--vibe);
+      box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--vibe) 25%, transparent);
+    }
+
+    /* Surface treatments for the content area */
+    .table thead th {
+      border-top: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #67707a;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+      background-color: var(--vibe-surface);
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: color-mix(in srgb, var(--vibe) 8%, transparent);
+    }
+
+    /* Keep list rows on a single line and truncate long cells */
+    .model-list {
+      table-layout: fixed;
+      background-color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .model-list th,
+    .model-list td {
+      padding: 0.3rem 0.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .model-list > thead > tr > th.list-checkbox-column {
+      width: 3rem;
+    }
+
+    .model-list > thead > tr > th:not(.column-header):not(.list-checkbox-column) {
+      width: 5.5rem;
+    }
+
+    .admin-form {
+      background-color: #ffffff;
+    }
+  </style>
+{% endblock %}
+
+{% block brand %}
+  <a class="navbar-brand" href="{{ admin_view.admin.url }}">
+    Fedora Badges
+  </a>
+{% endblock %}
+
+{% block menu_links %}
+  <ul class="nav navbar-nav ml-auto flex-nowrap">
+    {{ layout.menu_links() }}
+    <li class="nav-item">
+      <a class="nav-link" href="/">Back to the site</a>
+    </li>
+  </ul>
+{% endblock %}
