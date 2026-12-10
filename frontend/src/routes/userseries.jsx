@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux";
 import { useParams } from "react-router";
 
-import SideArea from "../components/sidearea.jsx";
 import { SeriesBoard } from "../components/seriespage.jsx";
+import SideArea from "../components/sidearea.jsx";
 import UserCard from "../components/usercard.jsx";
 import UserSide from "../components/userside.jsx";
 import { useRetrieveIdentityQuery, useRetrieveUserSeriesQuery } from "../features/call.js";
