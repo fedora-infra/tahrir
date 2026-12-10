@@ -36,6 +36,7 @@ import {
 import Rsvp from "./routes/rsvp.jsx";
 import SeriesList from "./routes/serieslist.jsx";
 import UserPast from "./routes/userpast.jsx";
+import UserSeries from "./routes/userseries.jsx";
 
 createRoot(document.getElementById("root")).render(
   <Provider store={data}>
@@ -69,6 +70,7 @@ createRoot(document.getElementById("root")).render(
             <Route element={<Accolade />} path="accolade/:slugdata" />
             <Route element={<Identity />} path="identity/:slugdata" />
             <Route element={<UserPast />} path="userpast/:slugdata" />
+            <Route element={<UserSeries />} path="series/:slugdata" />
             <Route element={<Rarities />} path="rarities/:slugdata" />
             <Route element={<AuthList />} path="authlist" />
             <Route element={<Campaign />} path="campaign" />

@@ -82,6 +82,13 @@ export const callUnit = createApi({
       }),
       providesTags: ["SeriesList"],
     }),
+    retrieveUserSeries: builder.query({
+      query: (identity) => ({
+        url: `../api/series/${identity}`,
+        method: "GET",
+      }),
+      providesTags: ["SeriesList"],
+    }),
     retrieveLiveList: builder.query({
       query: () => ({
         url: "../api/badges",
@@ -412,6 +419,7 @@ export const {
   useRetrieveAccoladeQuery,
   useRetrieveAccoListQuery,
   useRetrieveSeriesListQuery,
+  useRetrieveUserSeriesQuery,
   useRetrieveLiveListQuery,
   useRetrieveDeadListQuery,
   useRetrieveDiscoverQuery,
