@@ -1,11 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { userManager } from "../config/oidc.js";
-
-// In development the vite dev server proxies /api to the backend (see
-// vite.config.js), so requests stay same-origin; production uses the
-// absolute URL from the environment.
-export const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_URL) || "";
+import { API_BASE_URL } from "./util.js";
 
 // Tags shared by every mutation that creates or deletes an averment: the
 // badge history, the badge statistics, and the awarded person's profile

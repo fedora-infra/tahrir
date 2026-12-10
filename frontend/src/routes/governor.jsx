@@ -20,9 +20,8 @@ import InvitationDeletionForm from "../crud/invitations/delete.jsx";
 import UserCreationForm from "../crud/users/create.jsx";
 import UserUpdateForm from "../crud/users/update.jsx";
 import { loadUserData } from "../features/auth.js";
-import { API_BASE_URL } from "../features/call.js";
 import { hideLoad, showLoad } from "../features/part.js";
-import { admins, owners } from "../features/util.js";
+import { admins, API_BASE_URL, owners } from "../features/util.js";
 import Mistaken from "./mistaken.jsx";
 
 export default function Governor() {
