@@ -2,7 +2,10 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { userManager } from "../config/oidc.js";
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL;
+// In development the vite dev server proxies /api to the backend (see
+// vite.config.js), so requests stay same-origin; production uses the
+// absolute URL from the environment.
+export const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_URL) || "";
 
 // Tags shared by every mutation that creates or deletes an averment: the
 // badge history, the badge statistics, and the awarded person's profile
@@ -48,6 +51,7 @@ export const callUnit = createApi({
     "Campaign",
     "Contrast",
     "Rankings",
+    "SeriesList",
   ],
   endpoints: (builder) => ({
     retrieveIdentity: builder.query({
@@ -70,6 +74,13 @@ export const callUnit = createApi({
         method: "GET",
       }),
       providesTags: ["AccoList"],
+    }),
+    retrieveSeriesList: builder.query({
+      query: () => ({
+        url: "../api/series",
+        method: "GET",
+      }),
+      providesTags: ["SeriesList"],
     }),
     retrieveLiveList: builder.query({
       query: () => ({
@@ -400,6 +411,7 @@ export const {
   useRetrieveIdentityQuery,
   useRetrieveAccoladeQuery,
   useRetrieveAccoListQuery,
+  useRetrieveSeriesListQuery,
   useRetrieveLiveListQuery,
   useRetrieveDeadListQuery,
   useRetrieveDiscoverQuery,
