@@ -44,3 +44,15 @@ def create_frontend_session():
     }
 
     return jsonify({"message": "Session established"}), 201
+
+
+@bp.route("/api/session", methods=["DELETE"])
+@csrf.exempt
+def delete_frontend_session():
+    """Drop the server-side session minted from the frontend access token.
+
+    The frontend calls this when the user signs out, so the database
+    administration interface cannot be reopened with a stale cookie.
+    """
+    session.clear()
+    return jsonify({"message": "Session cleared"})
