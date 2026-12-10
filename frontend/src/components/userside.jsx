@@ -1,4 +1,4 @@
-import { mdiBookAccount, mdiCrown, mdiFencing, mdiHistory, mdiSend } from "@mdi/js";
+import { mdiBookAccount, mdiCrown, mdiFencing, mdiHistory, mdiLayersOutline, mdiSend } from "@mdi/js";
 import { Icon } from "@mdi/react";
 import { Button } from "react-bootstrap";
 import { useSelector } from "react-redux";
@@ -74,6 +74,19 @@ export default function UserSide({ identity, authUser }) {
         >
           <Icon path={mdiHistory} size={0.875} className="me-1" />
           History
+        </Button>
+      )}
+      {page !== "series" && (
+        <Button
+          as={Link}
+          to={`/series/${identity}`}
+          variant="outline-secondary"
+          className="d-grid d-inline-flex align-items-center ps-1 vibe-border"
+          size="sm"
+          style={{ "--vibe": vibe }}
+        >
+          <Icon path={mdiLayersOutline} size={0.875} className="me-1" />
+          Series
         </Button>
       )}
     </>
