@@ -1,4 +1,4 @@
-from flask import abort, g, redirect, request, url_for
+from flask import g, redirect, request, url_for
 from flask_admin import Admin, AdminIndexView
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.theme import Bootstrap4Theme
@@ -13,7 +13,8 @@ class TahrirAdminAccess:
 
     This interface is visited directly in the browser, unlike the API that the
     frontend reaches with bearer tokens, so visitors without a server-side
-    login session are handed over to the OIDC provider first.
+    login session are handed over to the OIDC provider first, and logged-in
+    users who are not administrators are sent back to the site.
     """
 
     def is_accessible(self):
@@ -22,7 +23,7 @@ class TahrirAdminAccess:
     def inaccessible_callback(self, name, **kwargs):
         if not g.oidc_user.logged_in:
             return redirect(url_for("oidc_auth.login", next=request.url))
-        return abort(403, "Unauthorized: admins only.")
+        return redirect("/")
 
 
 class TahrirAdminIndexView(TahrirAdminAccess, AdminIndexView):
