@@ -69,7 +69,7 @@
 ## API
 - name: Register the API with the OIDC provider
   command:
-    cmd: poetry run oidc-register --debug --output-file {{ devel_dir }}/oidc-api.json https://{{ ipsilon_hostname }}/idp/openidc/ http://localhost:8000/
+    cmd: poetry run oidc-register --debug --output-file {{ devel_dir }}/oidc-api.json https://{{ ipsilon_hostname }}/idp/openidc/ http://localhost:5000/oidc/authorize
     creates: "{{ devel_dir }}/oidc-api.json"
 
 # - name: Load the API's OIDC config
