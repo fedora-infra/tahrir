@@ -1,4 +1,4 @@
-import { mdiAccountCircle, mdiCrown, mdiCubeScan, mdiDatabase, mdiMedal, mdiShieldStarOutline } from "@mdi/js";
+import { mdiAccountCircle, mdiCrown, mdiCubeScan, mdiDatabase, mdiLayersOutline, mdiMedal, mdiShieldStarOutline } from "@mdi/js";
 import { Icon } from "@mdi/react";
 import { useEffect, useRef } from "react";
 import { Button, Card } from "react-bootstrap";
@@ -17,12 +17,12 @@ import BadgeCreationForm from "../crud/badges/create.jsx";
 import BadgeUpdateForm from "../crud/badges/update.jsx";
 import InvitationCreationForm from "../crud/invitations/create.jsx";
 import InvitationDeletionForm from "../crud/invitations/delete.jsx";
+import SeriesEditor from "../crud/series/editor.jsx";
 import UserCreationForm from "../crud/users/create.jsx";
 import UserUpdateForm from "../crud/users/update.jsx";
 import { loadUserData } from "../features/auth.js";
-import { API_BASE_URL } from "../features/call.js";
 import { hideLoad, showLoad } from "../features/part.js";
-import { admins, owners } from "../features/util.js";
+import { admins, API_BASE_URL, owners } from "../features/util.js";
 import Mistaken from "./mistaken.jsx";
 
 export default function Governor() {
@@ -37,6 +37,7 @@ export default function Governor() {
   const authRefs = useRef(null);
   const accoRefs = useRef(null);
   const userRefs = useRef(null);
+  const seriesRefs = useRef(null);
 
   useEffect(() => {
     if (authStat === "idle") {
@@ -174,6 +175,18 @@ export default function Governor() {
               className="d-grid d-inline-flex align-items-center ps-1 vibe-border"
               size="sm"
               style={{ "--vibe": vibe }}
+              onClick={() => scrollTo(seriesRefs)}
+            >
+              <Icon path={mdiLayersOutline} size={0.875} className="me-1" />
+              Series
+            </Button>
+          )}
+          {inAdmins && (
+            <Button
+              variant="outline-secondary"
+              className="d-grid d-inline-flex align-items-center ps-1 vibe-border"
+              size="sm"
+              style={{ "--vibe": vibe }}
               onClick={() => scrollTo(userRefs)}
             >
               <Icon path={mdiAccountCircle} size={0.875} className="me-1" />
@@ -224,6 +237,11 @@ export default function Governor() {
           </div>
           <UserCreationForm show={inAdmins} />
           <UserUpdateForm show={inAdmins} />
+          {inAdmins && <hr className="mt-0 mb-0" />}
+          <div ref={seriesRefs} style={{ scrollMarginTop: "calc(var(--navbar-height) + 0.5rem)" }}>
+            <HeadItem icon={mdiLayersOutline} name="Series" vibe={vibe} show={inAdmins} />
+          </div>
+          <SeriesEditor show={inAdmins} />
         </div>
       </div>
       <BaseNote />

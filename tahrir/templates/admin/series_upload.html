@@ -1,0 +1,28 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+  <h3>Import series</h3>
+  <p>
+    Upload a <code>series.yaml</code> file to create or update series and their
+    milestones. This is intended as the one-time import of deployment data;
+    day-to-day editing is available in the
+    <a href="{{ url_for('serieseditorview.index') }}">series editor</a>.
+  </p>
+  <p class="text-muted">
+    The file has <code>series</code> list with <code>id</code>,
+    <code>name</code>, <code>description</code>, <code>type</code> and
+    <code>badges</code>.  Existing series are updated; milestones follow the
+    order in the file, numbered in steps of ten.
+  </p>
+  <p>
+    Currently there are {{ count }} series.
+  </p>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <div class="form-group">
+      <input class="form-control" type="file" name="file" accept=".yaml,.yml" required/>
+    </div>
+    <button type="submit" class="btn btn-primary">Import series</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+  <h3>Series <code>{{ series.id }}</code></h3>
+
+  <form method="post" class="form-horizontal">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="action" value="save"/>
+    <div class="form-group row">
+      <label class="col-sm-2 col-form-label">Name</label>
+      <div class="col-sm-4"><input class="form-control" name="name" value="{{ series.name }}" required/></div>
+    </div>
+    <div class="form-group row">
+      <label class="col-sm-2 col-form-label">Description</label>
+      <div class="col-sm-6"><input class="form-control" name="description" value="{{ series.description }}" required/></div>
+    </div>
+    <div class="form-group row">
+      <label class="col-sm-2 col-form-label">Type</label>
+      <div class="col-sm-4">
+        <select class="form-control" name="type">
+          {% for stype in types %}
+          <option value="{{ stype }}" {% if stype in series.tags|map(attribute='name') %}selected{% endif %}>{{ stype }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <h4>Entries</h4>
+    <p class="text-muted">
+      Positions are in steps of ten by default, so a badge can be inserted between two
+      existing ones (e.g. 15 between 10 and 20) without renumbering.
+    </p>
+    <table class="table table-striped">
+      <thead><tr><th>Position</th><th>Badge</th><th>Remove</th></tr></thead>
+      <tbody>
+        {% for milestone in milestones %}
+        <tr>
+          <td style="width: 10%">
+            <input class="form-control" type="number" name="pos-{{ milestone.id }}"
+                   value="{{ milestone.position }}"/>
+          </td>
+          <td>{{ milestone.badge.name }} <code>{{ milestone.badge.id }}</code></td>
+          <td style="width: 10%">
+            <input type="checkbox" name="del-{{ milestone.id }}" title="Remove from this series"/>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No entries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save series</button>
+  </form>
+
+  <hr/>
+  <h4>Add a badge</h4>
+  <form method="post" class="form-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="action" value="add"/>
+    <select class="form-control" name="badge_id" required>
+      {% for badge in badges %}<option value="{{ badge.id }}">{{ badge.name }} ({{ badge.id }})</option>{% endfor %}
+    </select>
+    <input class="form-control" type="number" name="position" value="{{ next_position }}" style="width: 8em"/>
+    <button type="submit" class="btn btn-success">Add badge</button>
+  </form>
+
+  <hr/>
+  <form method="post"
+        onsubmit="return confirm('Delete this series? The badges themselves are NOT removed.');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="action" value="delete"/>
+    <button type="submit" class="btn btn-danger">Delete series</button>
+    <a class="btn btn-secondary" href="{{ url_for('serieseditorview.index') }}">Back to the list</a>
+  </form>
+{% endblock %}
