@@ -1,4 +1,6 @@
-from flask import g, redirect, request, url_for
+import time
+
+from flask import current_app, g, redirect, session
 from flask_admin import Admin, AdminIndexView
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.theme import Bootstrap4Theme
@@ -12,17 +14,23 @@ class TahrirAdminAccess:
     Gatekeep the database administration interface for application admins.
 
     This interface is visited directly in the browser, unlike the API that the
-    frontend reaches with bearer tokens, so visitors without a server-side
-    login session are handed over to the OIDC provider first, and logged-in
-    users who are not administrators are sent back to the site.
+    frontend reaches with bearer tokens. Access relies on a server-side session
+    that the frontend mints from its access token at ``POST /api/session``.
+    Visitors without a valid session, including those authenticated on the
+    frontend only, are sent back to the site.
     """
 
     def is_accessible(self):
+        profile = session.get("frontend_profile")
+        if profile is not None:
+            if profile.get("expires_at", 0) <= time.time():
+                session.pop("frontend_profile", None)
+                return False
+            admin_groups = current_app.config["TAHRIR_ADMIN_GROUPS"]
+            return bool(set(profile.get("groups", [])).intersection(admin_groups))
         return g.oidc_user.is_admin
 
     def inaccessible_callback(self, name, **kwargs):
-        if not g.oidc_user.logged_in:
-            return redirect(url_for("oidc_auth.login", next=request.url))
         return redirect("/")
 
 

@@ -8,6 +8,7 @@ import { useNavigate } from "react-router";
 import BaseNote from "../components/basenote.jsx";
 import HeadItem from "../components/headitem.jsx";
 import SideArea from "../components/sidearea.jsx";
+import { userManager } from "../config/oidc.js";
 import AssertionCreationForm from "../crud/assertions/create.jsx";
 import AssertionUpdateForm from "../crud/assertions/delete.jsx";
 import AuthorizationCreationForm from "../crud/authorizations/create.jsx";
@@ -62,6 +63,34 @@ export default function Governor() {
   }
 
   const inAdmins = user?.groups?.includes(admins);
+
+  const openDatabase = async () => {
+    try {
+      const current = await userManager.getUser();
+      if (!current || current.expired) {
+        navigate("/");
+        return;
+      }
+
+      // Mint a server-side session from the access token, then hand the
+      // browser over to the database administration interface.
+      const response = await fetch("/api/session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${current.access_token}`,
+        },
+        body: JSON.stringify({ expires_at: current.expires_at }),
+      });
+      if (!response.ok) {
+        navigate("/");
+        return;
+      }
+      window.location.assign(`${API_BASE_URL}/database/`);
+    } catch {
+      navigate("/");
+    }
+  };
 
   const scrollTo = (ref) => {
     ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -154,7 +183,7 @@ export default function Governor() {
           {inAdmins && <hr className="m-0" />}
           {inAdmins && (
             <Button
-              href={`${API_BASE_URL}/database/`}
+              onClick={openDatabase}
               variant="outline-secondary"
               className="d-grid d-inline-flex align-items-center ps-1 vibe-border"
               size="sm"
