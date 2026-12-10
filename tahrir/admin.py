@@ -1,12 +1,14 @@
 import time
 
-from flask import current_app, g, redirect, session
-from flask_admin import Admin, AdminIndexView
+import yaml
+from flask import current_app, flash, g, redirect, request, session, url_for
+from flask_admin import Admin, AdminIndexView, BaseView, expose
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.theme import Bootstrap4Theme
 from tahrir_api import model
 
 from .database import db
+from .utils.series import import_series_data
 
 
 class TahrirAdminAccess:
@@ -101,8 +103,44 @@ class PersonView(TahrirModelView):
     ]
 
 
+class SeriesUploadView(TahrirAdminAccess, BaseView):
+    """Admin view to import series and milestones from a series.yaml file."""
+
+    @expose("/", methods=("GET", "POST"))
+    def index(self):
+        if request.method == "POST":
+            upload = request.files.get("file")
+            if not upload or not upload.filename:
+                flash("Choose a series.yaml file to upload.", "danger")
+                return redirect(url_for(".index"))
+
+            try:
+                data = yaml.safe_load(upload.read().decode("utf-8")) or {}
+            except (UnicodeDecodeError, yaml.YAMLError) as exc:
+                flash(f"Could not parse the uploaded file: {exc}", "danger")
+                return redirect(url_for(".index"))
+
+            series_list = data.get("series", data) if isinstance(data, dict) else data
+            if not isinstance(series_list, list):
+                flash("The file must contain a 'series' list.", "danger")
+                return redirect(url_for(".index"))
+
+            stats = import_series_data(g.tahrirdb, series_list)
+            flash(
+                f"Imported {stats['series']} series and "
+                f"{stats['milestones']} milestones "
+                f"({stats['skipped']} entries skipped).",
+                "success",
+            )
+            return redirect(url_for(".index"))
+
+        count = len(g.tahrirdb.get_all_series().all())
+        return self.render("admin/series_upload.html", count=count)
+
+
 admin.add_view(BadgeView(model.Badge, db.Session))
 admin.add_view(PersonView(model.Person, db.Session))
 admin.add_view(AssertionView(model.Assertion, db.Session))
 admin.add_view(BadgeToPersonView(model.Authorization, db.Session))
 admin.add_view(BadgeToPersonView(model.Invitation, db.Session))
+admin.add_view(SeriesUploadView(name="Import series", url="import-series"))
