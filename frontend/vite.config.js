@@ -8,6 +8,7 @@ export default defineConfig({
     host: true,
     proxy: {
       "/api/session": "http://localhost:5000",
+      "/api": "http://localhost:5000",
       "/database": "http://localhost:5000",
     },
   },
