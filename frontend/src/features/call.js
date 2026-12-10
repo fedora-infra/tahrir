@@ -4,6 +4,20 @@ import { userManager } from "../config/oidc.js";
 
 export const API_BASE_URL = import.meta.env.VITE_API_URL;
 
+// Tags shared by every mutation that creates or deletes an averment: the
+// badge history, the badge statistics, and the awarded person's profile
+// change, and so do the recent awards, rankings, rarity statistics, and
+// comparisons.
+const avermentTags = ({ badge_id, username }) => [
+  { type: "Averment", id: badge_id },
+  { type: "Accolade", id: badge_id },
+  { type: "Identity", id: username },
+  "Granting",
+  "Rankings",
+  "Rarities",
+  "Contrast",
+];
+
 export const callUnit = createApi({
   reducerPath: "callunit",
   baseQuery: fetchBaseQuery({
@@ -33,6 +47,7 @@ export const callUnit = createApi({
     "Sanction",
     "Campaign",
     "Contrast",
+    "Rankings",
   ],
   endpoints: (builder) => ({
     retrieveIdentity: builder.query({
@@ -145,7 +160,16 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["AccoList"], // Reload AccoList on creation
+      invalidatesTags: [
+        "AccoList",
+        "LiveList",
+        "Category",
+        "Discover",
+        "AccoladeSearch",
+        // A new badge changes the total badge count shown on profile comparisons
+        "Identity",
+        "Contrast",
+      ],
     }),
     creationAverment: builder.mutation({
       query: (assertionData) => ({
@@ -157,7 +181,7 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["Averment"], // Reload Averment on creation
+      invalidatesTags: (result, error, arg) => avermentTags(arg), // Reload averment dependent data on creation
     }),
     deletionAverment: builder.mutation({
       query: ({ badge_id, username }) => ({
@@ -169,7 +193,7 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["Averment", "Discover"], // Reload Averment and Discover on deletion
+      invalidatesTags: (result, error, arg) => avermentTags(arg), // Reload averment dependent data on deletion
     }),
     lookupAccolade: builder.query({
       query: (arg) => {
@@ -203,7 +227,11 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["QRInvite", "Campaign"], // Reload QRInvite and Campaign on creation
+      // Reload the invitations and campaign of the invitation owner
+      invalidatesTags: (result, error, { issuer_email }) => [
+        { type: "QRInvite", id: issuer_email },
+        { type: "Campaign", id: issuer_email },
+      ],
     }),
     deletionQRInvite: builder.mutation({
       query: (invitationId) => ({
@@ -236,11 +264,19 @@ export const callUnit = createApi({
       }),
       invalidatesTags: (result, error, { accolade }) => [
         { type: "Accolade", id: accolade },
-        { type: "Averment", id: accolade },
         "AccoList",
         "LiveList",
         "DeadList",
+        "Category",
         "Discover",
+        "AccoladeSearch",
+        "Rarities",
+        "Identity",
+        "Granting",
+        "Contrast",
+        "Campaign",
+        "QRInvite",
+        "Sanction",
       ],
     }),
     retrieveAuthList: builder.query({
@@ -260,7 +296,7 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["Sanction"], // Reload Sanction on creation
+      invalidatesTags: (result, error, { user }) => [{ type: "Sanction", id: user }], // Reload Sanction on creation
     }),
     deletionSanction: builder.mutation({
       query: ({ badge_id, user }) => ({
@@ -272,7 +308,7 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["Sanction"], // Reload Sanction on deletion
+      invalidatesTags: (result, error, { user }) => [{ type: "Sanction", id: user }], // Reload Sanction on deletion
     }),
     creationIdentity: builder.mutation({
       query: (userData) => ({
@@ -284,7 +320,15 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: ["IdentitySearch"],
+      invalidatesTags: [
+        "IdentitySearch",
+        "Discover",
+        // A new person changes the person count used in comparisons
+        "Identity",
+        "Accolade",
+        "Rarities",
+        "Contrast",
+      ],
     }),
     updationIdentity: builder.mutation({
       query: ({ user_id, filldata }) => ({
@@ -296,7 +340,17 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: (result, error, { user_id }) => [{ type: "Identity", id: user_id }, "IdentitySearch"],
+      invalidatesTags: (result, error, { user_id }) => [
+        { type: "Identity", id: user_id },
+        "IdentitySearch",
+        "Discover",
+        // An avatar change refreshes the portraits served by these endpoints
+        "Accolade",
+        "Averment",
+        "Granting",
+        "Rankings",
+        "Contrast",
+      ],
     }),
     retrieveCampaign: builder.query({
       query: (username) => ({
@@ -322,14 +376,22 @@ export const callUnit = createApi({
           "Content-Type": "application/json",
         },
       }),
-      invalidatesTags: (result, error, { user_id }) => [{ type: "Identity", id: user_id }, "IdentitySearch"],
+      invalidatesTags: (result, error, { user_id }) => [
+        { type: "Identity", id: user_id },
+        "IdentitySearch",
+        "Discover",
+        // Opted out users disappear from search results, rankings, and comparisons
+        "Rankings",
+        "Contrast",
+      ],
     }),
     affirmInvitation: builder.mutation({
       query: (invitationId) => ({
         url: `../api/invitations/${invitationId}/claim`,
         method: "GET",
       }),
-      invalidatesTags: ["Identity", "Campaign"],
+      // The claimed badge is unknown here, so invalidate broadly instead of by identifier
+      invalidatesTags: ["Identity", "Averment", "Accolade", "Granting", "Rankings", "Rarities", "Contrast"],
     }),
   }),
 });
