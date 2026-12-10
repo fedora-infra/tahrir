@@ -32,6 +32,7 @@ export default function Navigate() {
   };
 
   const handleLogout = async () => {
+    await fetch("/api/session", { method: "DELETE" }).catch(() => {});
     await userManager.removeUser();
     dispatch(wipeUserData());
     navigate("/");
