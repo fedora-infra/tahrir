@@ -1,4 +1,4 @@
-import { mdiAlertCircleOutline, mdiCheckCircleOutline, mdiHistory, mdiLayersOutline, mdiViewGridPlus } from "@mdi/js";
+import { mdiAlertCircleOutline, mdiCheckCircleOutline, mdiLayersOutline, mdiViewGridPlus } from "@mdi/js";
 
 import ItemPage from "../components/itempage.jsx";
 import { useRetrieveAccoListQuery } from "../features/call.js";
