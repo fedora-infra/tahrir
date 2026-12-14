@@ -47,6 +47,7 @@ export const callUnit = createApi({
     "Campaign",
     "Contrast",
     "Rankings",
+    "SeriesList",
   ],
   endpoints: (builder) => ({
     retrieveIdentity: builder.query({
@@ -69,6 +70,13 @@ export const callUnit = createApi({
         method: "GET",
       }),
       providesTags: ["AccoList"],
+    }),
+    retrieveSeriesList: builder.query({
+      query: () => ({
+        url: "../api/series",
+        method: "GET",
+      }),
+      providesTags: ["SeriesList"],
     }),
     retrieveLiveList: builder.query({
       query: () => ({
@@ -399,6 +407,7 @@ export const {
   useRetrieveIdentityQuery,
   useRetrieveAccoladeQuery,
   useRetrieveAccoListQuery,
+  useRetrieveSeriesListQuery,
   useRetrieveLiveListQuery,
   useRetrieveDeadListQuery,
   useRetrieveDiscoverQuery,
