@@ -48,6 +48,7 @@ export const callUnit = createApi({
     "Contrast",
     "Rankings",
     "SeriesList",
+    "AdminSeries",
   ],
   endpoints: (builder) => ({
     retrieveIdentity: builder.query({
@@ -84,6 +85,71 @@ export const callUnit = createApi({
         method: "GET",
       }),
       providesTags: ["SeriesList"],
+    }),
+    retrieveAdminSeries: builder.query({
+      query: () => ({
+        url: "../api/admin/series",
+        method: "GET",
+      }),
+      providesTags: ["AdminSeries"],
+    }),
+    creationSeries: builder.mutation({
+      query: (seriesData) => ({
+        url: "../api/admin/series",
+        method: "POST",
+        body: seriesData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
+    }),
+    updationSeries: builder.mutation({
+      query: ({ series_id, ...seriesData }) => ({
+        url: `../api/admin/series/${series_id}`,
+        method: "PUT",
+        body: seriesData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
+    }),
+    deletionSeries: builder.mutation({
+      query: (series_id) => ({
+        url: `../api/admin/series/${series_id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
+    }),
+    additionMilestone: builder.mutation({
+      query: ({ series_id, badge_id, position }) => ({
+        url: `../api/admin/series/${series_id}/milestones`,
+        method: "POST",
+        body: { badge_id, position },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
+    }),
+    updationMilestone: builder.mutation({
+      query: ({ series_id, milestone_id, position }) => ({
+        url: `../api/admin/series/${series_id}/milestones/${milestone_id}`,
+        method: "PUT",
+        body: { position },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
+    }),
+    deletionMilestone: builder.mutation({
+      query: ({ series_id, milestone_id }) => ({
+        url: `../api/admin/series/${series_id}/milestones/${milestone_id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["AdminSeries", "SeriesList"],
     }),
     retrieveLiveList: builder.query({
       query: () => ({
@@ -416,6 +482,13 @@ export const {
   useRetrieveAccoListQuery,
   useRetrieveSeriesListQuery,
   useRetrieveUserSeriesQuery,
+  useRetrieveAdminSeriesQuery,
+  useCreationSeriesMutation,
+  useUpdationSeriesMutation,
+  useDeletionSeriesMutation,
+  useAdditionMilestoneMutation,
+  useUpdationMilestoneMutation,
+  useDeletionMilestoneMutation,
   useRetrieveLiveListQuery,
   useRetrieveDeadListQuery,
   useRetrieveDiscoverQuery,
