@@ -67,9 +67,10 @@ class BadgeView(TahrirModelView):
         "tags",
         "issuer_id",
         "legacy",
+        "new_artwork",
     ]
     column_searchable_list = ["id", "name", "description"]
-    column_editable_list = ["name", "description", "tags", "legacy"]
+    column_editable_list = ["name", "description", "tags", "legacy", "new_artwork"]
     column_filters = ["tags.name"]
 
 

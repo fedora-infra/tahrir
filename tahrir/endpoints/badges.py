@@ -147,6 +147,7 @@ def search_badges_by_string(search_string: str):
                 "name": item.name,
                 "tags": [tag.name for tag in item.tags],
                 "legacy": item.legacy,
+                "new_artwork": item.new_artwork,
             }
             for item in collection[begin : begin + (limit if limit < 100 else 100)]
         ],

@@ -35,6 +35,7 @@ def create_badge():
         criteria=data.get("criteria"),
         issuer_id=data.get("issuer_id"),
         tags=data.get("tags"),
+        new_artwork=data.get("new_artwork", True),
     )
 
     return jsonify({"message": f"Badge {badge_id!r} created successfully"}), 201

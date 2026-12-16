@@ -34,6 +34,7 @@ def badge_json_generator(badge):
         "criteria": badge.criteria,
         "rarity": badge.rarity.name if badge.rarity else None,
         "legacy": badge.legacy,
+        "new_artwork": badge.new_artwork,
         "issuer": badge.issuer.name,
         "created_on": badge.created_on.timestamp(),
     }
