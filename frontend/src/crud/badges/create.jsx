@@ -17,6 +17,7 @@ export default function BadgeCreationForm({ show }) {
     criteria: "",
     issuer_id: 1, // Default to issuer ID 1
     tags: "",
+    new_artwork: true,
   });
 
   useLoadingState(isLoading);
@@ -38,6 +39,7 @@ export default function BadgeCreationForm({ show }) {
         criteria: "",
         issuer_id: 1,
         tags: "",
+        new_artwork: true,
       });
     } catch (error) {
       let expt;
@@ -134,6 +136,15 @@ export default function BadgeCreationForm({ show }) {
                 autoComplete="off"
               />
             </FloatingLabel>
+          </Col>
+          <Col lg="6" className="d-flex align-items-center">
+            <Form.Check
+              type="switch"
+              id="accoCreateArtwork"
+              label="Uses new artwork"
+              checked={form.new_artwork}
+              onChange={(e) => handleFormChange("new_artwork", e.target.checked)}
+            />
           </Col>
         </Row>
         <hr className="mt-2 mb-0" />

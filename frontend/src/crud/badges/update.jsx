@@ -23,6 +23,7 @@ export default function BadgeUpdateForm({ show }) {
     created_on: "",
     id: "",
     legacy: false,
+    new_artwork: true,
   });
 
   const [accoladeLookup, setAccoladeLookup] = useState("");
@@ -59,6 +60,7 @@ export default function BadgeUpdateForm({ show }) {
         created_on: badge.created_on || "",
         id: badge.id || "",
         legacy: badge.legacy || false,
+        new_artwork: badge.new_artwork ?? true,
       });
       setAccoladeLookup(badge.name || "");
     }
@@ -80,6 +82,7 @@ export default function BadgeUpdateForm({ show }) {
       created_on: accolade.created_on || "",
       id: accolade.id || "",
       legacy: accolade.legacy || false,
+      new_artwork: accolade.new_artwork ?? true,
     });
     setAccoladeLookup(accolade.name || "");
     setAccoladeDropdownShow(false);
@@ -98,6 +101,7 @@ export default function BadgeUpdateForm({ show }) {
         image: form.image.trim(),
         criteria: form.criteria.trim(),
         tags: form.tags.trim(),
+        new_artwork: form.new_artwork,
       };
       const updateData = Object.fromEntries(Object.entries(filldata).filter(([, value]) => value !== ""));
       await updationAccolade({ accolade: form.id, filldata: updateData }).unwrap();
@@ -180,6 +184,7 @@ export default function BadgeUpdateForm({ show }) {
                         created_on: "",
                         id: "",
                         legacy: false,
+                        new_artwork: true,
                       });
                     }
                   }}
@@ -273,6 +278,15 @@ export default function BadgeUpdateForm({ show }) {
                 autoComplete="off"
               />
             </FloatingLabel>
+          </Col>
+          <Col lg="6" className="d-flex align-items-center">
+            <Form.Check
+              type="switch"
+              id="accoUpdateArtwork"
+              label="Uses new artwork"
+              checked={form.new_artwork}
+              onChange={(e) => handleFormChange("new_artwork", e.target.checked)}
+            />
           </Col>
         </Row>
         <hr className="mt-2 mb-2" />

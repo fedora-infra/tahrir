@@ -7,7 +7,6 @@ import { Link, useParams, useSearchParams } from "react-router";
 
 import SideArea from "../components/sidearea.jsx";
 import VertItem from "../components/vertitem.jsx";
-import VampList from "../config/vamp.js";
 import { useRetrieveAccoladeQuery, useRetrieveAvermentQuery } from "../features/call.js";
 import { useLoadingState } from "../features/hook.js";
 import { formatTime, generateIdentity, portraitProvider, rarities, relativeImageUrl } from "../features/util.js";
@@ -60,15 +59,7 @@ export default function Accolade() {
     }));
   }, [averment]);
 
-  // Artwork is considered revamped when its image file is listed in VampList
-  // See https://discussion.fedoraproject.org/t/badges-revamp-and-template-showcase/86819
-  const vamped = useMemo(() => {
-    const file = acco?.image
-      ?.split("/")
-      .pop()
-      ?.replace(/\.[^.]+$/, "");
-    return file ? VampList.includes(file) : false;
-  }, [acco?.image]);
+  const vamped = acco?.new_artwork ?? false;
 
   const progress = mainLoad || averLoad || paginating;
   const haveError = mainFlaw || averFlaw;
