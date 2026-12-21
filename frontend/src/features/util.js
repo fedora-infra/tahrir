@@ -1,5 +1,10 @@
 import sha256 from "crypto-js/sha256";
 
+// In development the vite dev server proxies /api (and /pngs, /stls) to the
+// backend (see vite.config.js), so requests stay same-origin; production
+// uses the absolute URL from the environment.
+export const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_URL) || "";
+
 export function formatTime(epochTime) {
   const date = new Date(epochTime * 1000);
   return date.toLocaleDateString("en-US", {
@@ -74,5 +79,5 @@ export const owners = "signed_fpca";
 export const admins = "sysadmin-badges";
 
 export function relativeImageUrl(url) {
-  return url.toString().replace("https://badges.fedoraproject.org", import.meta.env.VITE_API_URL);
+  return url.toString().replace("https://badges.fedoraproject.org", API_BASE_URL);
 }
